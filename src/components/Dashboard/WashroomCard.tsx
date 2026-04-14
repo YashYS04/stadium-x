@@ -13,7 +13,7 @@ interface WashroomCardProps {
   blocks: WashroomBlock[];
 }
 
-export const WashroomCard: React.FC<WashroomCardProps> = ({ blocks }) => {
+export const WashroomCard: React.FC<WashroomCardProps> = React.memo(({ blocks }) => {
   return (
     <article 
       className="glass-panel animate-in delay-2" 
@@ -34,7 +34,7 @@ export const WashroomCard: React.FC<WashroomCardProps> = ({ blocks }) => {
           {blocks.map((block) => (
             <section 
               key={block.id} 
-              className="flex justify-between items-center bg-[rgba(255,255,255,0.03)] p-4 rounded-[var(--radius-md)] border border-[var(--glass-border)] transition-colors hover:bg-[rgba(255,255,255,0.06)] focus-within:ring-2 focus-within:ring-[var(--primary)]"
+              className="flex justify-between items-center bg-[rgba(255,255,255,0.03)] p-4 rounded-[var(--radius-md)] border border-[var(--border-subtle)] transition-colors hover:bg-[rgba(255,255,255,0.06)] focus-within:ring-2 focus-within:ring-[var(--primary)]"
               aria-label={`Status for ${block.name}`}
               tabIndex={0}
             >
@@ -63,4 +63,4 @@ export const WashroomCard: React.FC<WashroomCardProps> = ({ blocks }) => {
       </div>
     </article>
   );
-};
+});

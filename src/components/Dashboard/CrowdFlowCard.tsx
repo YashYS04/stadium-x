@@ -13,7 +13,7 @@ interface CrowdFlowCardProps {
   zones: CrowdZone[];
 }
 
-export const CrowdFlowCard: React.FC<CrowdFlowCardProps> = ({ zones }) => {
+export const CrowdFlowCard: React.FC<CrowdFlowCardProps> = React.memo(({ zones }) => {
   return (
     <article 
       className="dashboard-card animate-in delay-2"
@@ -72,4 +72,4 @@ export const CrowdFlowCard: React.FC<CrowdFlowCardProps> = ({ zones }) => {
       </div>
     </article>
   );
-};
+});

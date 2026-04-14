@@ -33,6 +33,8 @@ const initialCrowdZones: CrowdZone[] = [
   { id: 'z4', name: 'South Food Hall', capacity: 3000, currentCount: 1800, status: 'medium' }
 ];
 
+import { SentinelTicker } from '@/components/Dashboard/SentinelTicker';
+
 // Helper to calculate status based on percentage
 const getStatus = (count: number, capacity: number): CrowdZone['status'] => {
   const p = count / capacity;
@@ -114,6 +116,8 @@ export default function Home() {
           </div>
         </div>
       </header>
+
+      <SentinelTicker zones={crowdZones} vendors={foodVendors} washrooms={washrooms} />
 
       <div className="grid-dashboard">
         <div className="space-y-6">
